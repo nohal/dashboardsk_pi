@@ -14,4 +14,3 @@
 ** xref:spacerinstrument.adoc[Spacer]
 * xref:zones.adoc[Zones]
 * xref:skkeys.adoc[Signal K keys]
-* xref:signalk-server_podman_desktop.adoc[Signal K server with Podman Desktop]
