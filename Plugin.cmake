@@ -98,8 +98,10 @@ set(SRC_DASHBOARD
 
 set(SRC_GUI_DESKTOP ${CMAKE_SOURCE_DIR}/src/dashboardskgui.cpp
                     ${CMAKE_SOURCE_DIR}/src/dashboardskguiimpl.cpp)
-set(SRC_GUI_ANDROID ${CMAKE_SOURCE_DIR}/src/dashboardskguiandroid.cpp
-                    ${CMAKE_SOURCE_DIR}/src/dashboardskguiimpl.cpp)
+set(SRC_GUI_ANDROID
+    ${CMAKE_SOURCE_DIR}/src/dashboardskguiandroid.cpp
+    ${CMAKE_SOURCE_DIR}/src/dskwebconfig.cpp
+    ${CMAKE_SOURCE_DIR}/src/dashboardskguiimpl.cpp)
 
 if(QT_ANDROID)
   set(SRC_GUI ${SRC_GUI_ANDROID})
@@ -161,6 +163,11 @@ macro(add_plugin_libraries)
 
   add_subdirectory("${CMAKE_SOURCE_DIR}/opencpn-libs/json-schema-validator")
   target_link_libraries(${PACKAGE_NAME} ocpn::json-schema-validator)
+
+  if(QT_ANDROID)
+    add_subdirectory("${CMAKE_SOURCE_DIR}/opencpn-libs/webconfig")
+    target_link_libraries(${PACKAGE_NAME} ocpn::webconfig)
+  endif()
   if(${WITH_TESTS})
     include(CTest)
     add_subdirectory("${CMAKE_SOURCE_DIR}/tests")

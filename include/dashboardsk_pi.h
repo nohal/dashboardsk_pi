@@ -31,6 +31,9 @@
 #include "dashboardsk.h"
 #include "dskdc.h"
 #include "pi_common.h"
+#ifdef __ANDROID__
+#include "webconfig.h"
+#endif
 
 constexpr int MY_API_VERSION_MAJOR = 1;
 constexpr int MY_API_VERSION_MINOR = 18;
@@ -62,6 +65,17 @@ private:
     dskDC* m_oDC;
     /// Path to the configuration file
     wxString m_config_file;
+#ifdef __ANDROID__
+    /// Touch friendly replacement of the preferences dialog
+    webconfig::WebConfig m_webconfig;
+
+    /// Show the touch friendly configuration page
+    ///
+    /// \param dashboard_idx Dashboard to open, -1 for none
+    /// \param instrument_idx Instrument of the dashboard to open, -1 for none
+    /// \return false if it can't be shown
+    bool ShowWebConfig(int dashboard_idx, int instrument_idx);
+#endif
 
     /// Load the configuration from disk
     void LoadConfig();

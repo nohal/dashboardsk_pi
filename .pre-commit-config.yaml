@@ -22,6 +22,7 @@ repos:
                 sqlite.*|
                 wxsqlite.*|
                 .*json|
+                .*js|
                 .*yml
             )$
   #- repo: https://github.com/cmake-lint/cmake-lint

@@ -114,3 +114,16 @@ The buttons in the lower left corner allow exporting the complete definition of 
 The changes in configuration are reflected in the displayed instruments as soon as feasible - dashboard appearance settings immediately, instrument settings as soon as an action is performed out of the <<instrument-settings, instrument settings>> part of the dialog.
 This allows an immediate inspection of the effect of the configuration changes performed, but the configuration is persisted and permanently applied only after the *OK* button in the lower right corner of the preferences is pressed.
 In case the *Cancel* button is pressed or the dialog is closed, the plugin remembers the original state of the configuration from the moment the preferences dialog was opened and reverts back to it.
+
+[[android]]
+=== Configuration on Android
+
+On Android the *Preferences* button opens a page designed for touch screens instead of the dialog described above. The same page opens from the context menu of an instrument.
+
+* Tap a dashboard to change its settings and see its instruments, tap an instrument to configure it. The arrow in the top left corner returns to the previous screen.
+* The arrows next to the instruments change their order.
+* Signal K keys can be typed or selected from the received data after tapping *Select...*. Type parts of the path to find it, then select the source.
+* *Save* applies the changes. *Discard* reverts everything changed since the last save.
+* *Close* returns to OpenCPN. With unsaved changes it reads *Save and close*, use *Discard* first if you do not want them. The Back button of Android does the same from any screen.
+
+Import and export of files, including SVG skins, the configuration data editor and the Signal K data tree viewer are not available on the page.
