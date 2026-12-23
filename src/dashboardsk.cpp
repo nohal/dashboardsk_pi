@@ -545,6 +545,17 @@ const wxString DashboardSK::SelfPopulate(const wxString& path)
     return new_path;
 }
 
+wxPoint DashboardSK::GetMenuPosition(const wxMouseEvent& event) const
+{
+    // The event may come from another canvas than our parent window
+    const auto* canvas = dynamic_cast<wxWindow*>(event.GetEventObject());
+    if (!canvas || canvas == m_parent_window) {
+        return event.GetPosition();
+    }
+    return m_parent_window->ScreenToClient(
+        canvas->ClientToScreen(event.GetPosition()));
+}
+
 bool DashboardSK::ProcessMouseEvent(wxMouseEvent& event)
 {
     // Pagers

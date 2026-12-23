@@ -113,10 +113,11 @@ bool Pager::ProcessMouseEvent(wxMouseEvent& event)
         if (!IsClicked(x, y)) {
             return false;
         }
+        const wxPoint pos = m_parent->GetMenuPosition(event);
         // Show the menu only after the canvas mouse handler returned, running
         // the popup menu and modal dialog nested inside it breaks the canvas
         // mouse state on MSW
-        m_parent->GetParentWindow()->CallAfter([this]() {
+        m_parent->GetParentWindow()->CallAfter([this, pos]() {
             wxMenu mnu;
             mnu.Append(ID_PREFERENCES, _("Preferences..."));
             mnu.Append(ID_VISIBILITY, _("Toggle visibility"));
@@ -126,7 +127,7 @@ bool Pager::ProcessMouseEvent(wxMouseEvent& event)
             }
             int sel
                 = m_parent->GetParentWindow()->GetPopupMenuSelectionFromUser(
-                    mnu);
+                    mnu, pos);
             if (sel == ID_PREFERENCES) {
                 m_parent->ShowPreferencesDialog();
             } else if (sel == ID_VISIBILITY) {
