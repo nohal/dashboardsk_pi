@@ -27,6 +27,10 @@
 #if defined(DASHBOARDSK_USE_GTK3)
 #include <gtk/gtk.h>
 #endif
+#if defined(__WXQT__)
+#include <QtGui/QGuiApplication>
+#include <QtGui/QScreen>
+#endif
 #include "dashboard.h"
 #include "instrument.h"
 
@@ -49,6 +53,9 @@ double Instrument::GetSystemFontScalingFactor()
     gint dpi = -1;
     g_object_get(gtk_settings_get_default(), "gtk-xft-dpi", &dpi, nullptr);
     return dpi > 0 ? dpi / (96.0 * 1024.0) : 1.0;
+#elif defined(__WXQT__)
+    // Points depend on the density of the display on Android
+    return QGuiApplication::primaryScreen()->logicalDotsPerInch() / 96.0;
 #else
     return 1.0;
 #endif
@@ -185,6 +192,28 @@ wxBitmap Instrument::CreateBitmap(int width, int height)
     bmp.UseAlpha();
     return bmp;
 #endif
+}
+
+wxFont Instrument::MakeFont(int size, wxFontWeight weight)
+{
+    wxFont font(size, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, weight);
+#if defined(__WXQT__)
+    // wxQt ignores the family and we could get for example a script font
+    font.SetFaceName("Roboto");
+#endif
+    return font;
+}
+
+void Instrument::DrawCircle(wxDC& dc, wxCoord x, wxCoord y, wxCoord radius)
+{
+#if defined(__WXQT__)
+    // wxQt ignores the brush and fills with the text background color
+    const wxBrush& brush = dc.GetBrush();
+    dc.SetTextBackground(brush.GetStyle() == wxBRUSHSTYLE_TRANSPARENT
+            ? wxColour(0, 0, 0, wxALPHA_TRANSPARENT)
+            : brush.GetColour());
+#endif
+    dc.DrawCircle(x, y, radius);
 }
 
 wxBitmap Instrument::ScaleBitmap(

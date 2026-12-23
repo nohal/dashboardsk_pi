@@ -40,10 +40,8 @@ void SimpleTextInstrument::Init()
     // SimpleTextInstrument's own settings
     m_timed_out = false;
     m_needs_redraw = true;
-    m_title_font = wxFont(
-        10, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
-    m_body_font
-        = wxFont(15, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
+    m_title_font = MakeFont(10, wxFONTWEIGHT_NORMAL);
+    m_body_font = MakeFont(15, wxFONTWEIGHT_BOLD);
 
 #define X(a, b, c, d, e, f, g, h) SetSetting(b, c);
     DSK_STI_SETTINGS

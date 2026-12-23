@@ -283,11 +283,11 @@ wxBitmap CompositeWindInstrument::Render(double scale)
     dc.SetPen(
         wxPen(wxColor(ring.Red(), ring.Green(), ring.Blue(), ring_opacity),
             size * 0.10));
-    dc.DrawCircle(center, center, ring_mid);
+    DrawCircle(dc, center, center, ring_mid);
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR)),
         wxMax(1, size / 100)));
-    dc.DrawCircle(center, center, radius);
-    dc.DrawCircle(center, center, size * 0.375);
+    DrawCircle(dc, center, center, radius);
+    DrawCircle(dc, center, center, size * 0.375);
 
     // m_chart_rotation turns the whole dial (compass, sectors, pointers) with
     // the chart when anchored to the own ship; the text readouts are laid out
@@ -316,8 +316,7 @@ wxBitmap CompositeWindInstrument::Render(double scale)
     }
 
     dc.SetTextForeground(GetDimedColor(GetColorSetting(DSK_CWI_TEXT_COLOR)));
-    dc.SetFont(wxFont(size / 22 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size / 22 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
     const wxString cardinals[] { "N", "E", "S", "W" };
     for (int i = 0; i < 4; ++i) {
         const wxPoint point
@@ -423,8 +422,7 @@ wxBitmap CompositeWindInstrument::Render(double scale)
             ? wxString::Format("%s %.1f kn", prefix.c_str(), *value * 1.943844)
             : prefix + " --.- kn";
     };
-    dc.SetFont(wxFont(size / 28 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size / 28 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
     // Label positions are relative to the dial, which sits at the margin offset
     // inside the enlarged bitmap.
     const wxString awa_s = angleText("AWA", awa);

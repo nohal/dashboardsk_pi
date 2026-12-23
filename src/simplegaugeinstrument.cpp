@@ -124,12 +124,22 @@ void SimpleGaugeInstrument::DrawArc(wxDC& dc, const int& start_angle,
     const int& end_angle, const wxCoord& xc, const wxCoord& yc,
     const wxCoord& r)
 {
+#if defined(__WXQT__)
+    // wxQt draws the rest of the circle for zones out of the shown range
+    if (start_angle <= end_angle) {
+        return;
+    }
+    // DrawArc() of wxQt goes the wrong way around if the arc crosses 3 o'clock
+    dc.DrawEllipticArc(
+        xc - r, yc - r, 2 * r, 2 * r, 90 - start_angle, 90 - end_angle);
+#else
     wxCoord xStart = xc + cos(deg2rad(270 + start_angle)) * r;
     wxCoord yStart = yc + sin(deg2rad(270 + start_angle)) * r;
     wxCoord xEnd = xc + cos(deg2rad(270 + end_angle)) * r;
     wxCoord yEnd = yc + sin(deg2rad(270 + end_angle)) * r;
 
     dc.DrawArc(xStart, yStart, xEnd, yEnd, xc, yc);
+#endif
 }
 
 void SimpleGaugeInstrument::DrawTicks(wxDC& dc, const int& start_angle,
@@ -170,7 +180,14 @@ void SimpleGaugeInstrument::DrawTicks(wxDC& dc, const int& start_angle,
                     - cos(deg2rad(angle)) * dc.GetTextExtent(val).GetX() / 2;
                 wxCoord y = yEnd
                     - sin(deg2rad(angle)) * dc.GetTextExtent(val).GetX() / 2;
+#if defined(__WXQT__)
+                // wxQt applies the position twice, move the origin instead
+                dc.SetDeviceOrigin(x, y);
+                dc.DrawRotatedText(val, 0, 0, -angle);
+                dc.SetDeviceOrigin(0, 0);
+#else
                 dc.DrawRotatedText(val, x, y, -angle);
+#endif
             }
         }
         angle += angle_step;
@@ -238,7 +255,7 @@ wxBitmap SimpleGaugeInstrument::RenderAngle(double scale, bool relative)
     // Gauge background
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_RIM_NOMINAL))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR))));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     if (relative) {
         // Arcs
         dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_RIM_DEAD))));
@@ -254,25 +271,24 @@ wxBitmap SimpleGaugeInstrument::RenderAngle(double scale, bool relative)
     // Face
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
-    dc.DrawCircle(xc, yc, r * 0.85);
+    DrawCircle(dc, xc, yc, r * 0.85);
     // Ticks
     dc.SetTextForeground(GetDimedColor(GetColorSetting(DSK_SGI_TICK_LEGEND)));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(
+        MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 200));
     DrawTicks(dc, 0, 30, xc, yc, r, r * 0.15, true, 90, relative);
     DrawTicks(dc, 0, 10, xc, yc, r, r * 0.1);
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 100));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
     DrawTicks(dc, 0, 90, xc, yc, r, r * 0.2, true, 0, relative);
     // Border
     dc.SetBrush(*wxTRANSPARENT_BRUSH);
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR)),
         size_x / 100 + 1));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     // Needle
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_NEEDLE_FG))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SGI_NEEDLE_FG)), 3));
@@ -281,15 +297,14 @@ wxBitmap SimpleGaugeInstrument::RenderAngle(double scale, bool relative)
     // Label
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::title)));
-    dc.SetFont(wxFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.DrawText(m_title, xc - dc.GetTextExtent(m_title).GetX() / 2,
         yc - dc.GetTextExtent(m_title).GetY() * 1.5);
     // Data
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::value)));
-    dc.SetFont(wxFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
-        wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
+        wxFONTWEIGHT_BOLD));
     dc.DrawText(value, xc - dc.GetTextExtent(value).GetX() / 2,
         yc
             - (wxCoord)round(
@@ -336,7 +351,7 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     // Gauge background
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_RIM_NOMINAL))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR))));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
 
     int magnitude = -3;
     int upper = 0;
@@ -400,11 +415,11 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     // Face
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
-    dc.DrawCircle(xc, yc, r * 0.85);
+    DrawCircle(dc, xc, yc, r * 0.85);
     // Ticks
     dc.SetTextForeground(GetDimedColor(GetColorSetting(DSK_SGI_TICK_LEGEND)));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(
+        MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 200));
     DrawTicks(dc, 0, 20, xc, yc, r, r * 0.15, false, 90, false, 0, 120);
@@ -413,8 +428,7 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     DrawTicks(dc, 0, 10, xc, yc, r, r * 0.1, false, 90, false, 240, 360);
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 100));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
 
     if (has_value) {
         DrawTicks(dc, 0, 40, xc, yc, r, r * 0.2, true, 0, false, 0, 120,
@@ -430,7 +444,7 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     int border_width = size_x / 100 + 1;
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR)),
         border_width));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     int shift = r - sqrt(r * r - r * 2 * PERC * r * 2 * PERC / 10000);
     dc.DrawLine(shift + border_width, size_y - border_width / 2,
         size_x - shift - border_width, size_y - border_width / 2);
@@ -453,15 +467,14 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     // Label
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::title)));
-    dc.SetFont(wxFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.DrawText(m_title, xc - dc.GetTextExtent(m_title).GetX() / 2,
         yc - dc.GetTextExtent(m_title).GetY() * 1.1);
     // Data
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::value)));
-    dc.SetFont(wxFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
-        wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
+        wxFONTWEIGHT_BOLD));
     dc.DrawText(value, xc - dc.GetTextExtent(value).GetX() / 2,
         yc / AUTO_TEXT_SHIFT_COEF);
     mdc.SelectObject(wxNullBitmap);
@@ -506,7 +519,7 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     // Gauge background
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_RIM_NOMINAL))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR))));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
 
     int magnitude = 0;
     int upper = 1;
@@ -572,11 +585,11 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     // Face
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
-    dc.DrawCircle(xc, yc, r * 0.85);
+    DrawCircle(dc, xc, yc, r * 0.85);
     // Ticks
     dc.SetTextForeground(GetDimedColor(GetColorSetting(DSK_SGI_TICK_LEGEND)));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(
+        MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 200));
     DrawTicks(dc, 0, 20, xc, yc, r, r * 0.15, false, 90, false, 0, 120);
@@ -585,8 +598,7 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     DrawTicks(dc, 0, 10, xc, yc, r, r * 0.1, false, 90, false, 240, 360);
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 100));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
 
     DrawTicks(dc, 0, 40, xc, yc, r, r * 0.2, true, 0, false, 0, 120,
         lower / pow(10, magnitude) + 3 * step,
@@ -600,7 +612,7 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     int border_width = size_x / 100 + 1;
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR)),
         border_width));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     int shift = r - sqrt(r * r - r * 2 * PERC * r * 2 * PERC / 10000);
     dc.DrawLine(shift + border_width, size_y - border_width / 2,
         size_x - shift - border_width, size_y - border_width / 2);
@@ -623,15 +635,14 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     // Label
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::title)));
-    dc.SetFont(wxFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.DrawText(m_title, xc - dc.GetTextExtent(m_title).GetX() / 2,
         yc - dc.GetTextExtent(m_title).GetY() * 1.1);
     // Data
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::value)));
-    dc.SetFont(wxFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
-        wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
+        wxFONTWEIGHT_BOLD));
     dc.DrawText(value, xc - dc.GetTextExtent(value).GetX() / 2,
         yc / AUTO_TEXT_SHIFT_COEF);
     mdc.SelectObject(wxNullBitmap);
@@ -675,7 +686,7 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     // Gauge background
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_RIM_NOMINAL))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR))));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     // Arcs for zones
     for (auto& zone : m_zones) {
         int angle_from = zone.GetLowerLimit() * 1.8 - 90;
@@ -708,11 +719,11 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     // Face
     dc.SetBrush(wxBrush(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SGI_DIAL_COLOR))));
-    dc.DrawCircle(xc, yc, r * 0.85);
+    DrawCircle(dc, xc, yc, r * 0.85);
     // Ticks
     dc.SetTextForeground(GetDimedColor(GetColorSetting(DSK_SGI_TICK_LEGEND)));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(
+        MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 200));
     DrawTicks(dc, 0, 18, xc, yc, r, r * 0.15, false, 90, false, 0, 90);
@@ -721,8 +732,7 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     DrawTicks(dc, 0, 9, xc, yc, r, r * 0.1, false, 90, false, 270, 360);
     dc.SetPen(
         wxPen(GetDimedColor(GetColorSetting(DSK_SGI_TICK_FG)), size_x / 100));
-    dc.SetFont(wxFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / 12 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
     DrawTicks(dc, 0, 90, xc, yc, r, r * 0.2, false, 0, false, 0, 90);
     DrawTicks(dc, 0, 90, xc, yc, r, r * 0.2, false, 0, false, 270, 360);
     // Border
@@ -730,7 +740,7 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     int border_width = size_x / 100 + 1;
     dc.SetPen(wxPen(GetDimedColor(GetColorSetting(DSK_SETTING_BORDER_COLOR)),
         border_width));
-    dc.DrawCircle(xc, yc, r);
+    DrawCircle(dc, xc, yc, r);
     int shift = r - sqrt(r * r - r * 2 * PERC * r * 2 * PERC / 100 / 100);
     dc.DrawLine(shift + border_width, size_y - border_width / 2,
         size_x - shift - border_width, size_y - border_width / 2);
@@ -742,15 +752,14 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     // Label
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::title)));
-    dc.SetFont(wxFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(size_x / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.DrawText(m_title, xc - dc.GetTextExtent(m_title).GetX() / 2,
         yc - dc.GetTextExtent(m_title).GetY() * 2.2);
     // Data
     dc.SetTextForeground(
         GetDimedColor(GetColor(m_old_value, color_item::value)));
-    dc.SetFont(wxFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
-        wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    dc.SetFont(MakeFont(size_x / m_value_font_divisor / AUTO_TEXT_SIZE_COEF,
+        wxFONTWEIGHT_BOLD));
     dc.DrawText(value, xc - dc.GetTextExtent(value).GetX() / 2,
         yc - dc.GetTextExtent(value).GetY() / 1.8 * AUTO_TEXT_SHIFT_COEF);
     mdc.SelectObject(wxNullBitmap);

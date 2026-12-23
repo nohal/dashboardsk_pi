@@ -52,12 +52,9 @@ void SimpleNumberInstrument::Init()
     // SimpleNumberInstrument's own settings
     m_timed_out = false;
     m_needs_redraw = true;
-    m_title_font = wxFont(
-        15, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
-    m_body_font
-        = wxFont(30, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
-    m_suffix_font
-        = wxFont(30, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
+    m_title_font = MakeFont(15, wxFONTWEIGHT_NORMAL);
+    m_body_font = MakeFont(30, wxFONTWEIGHT_BOLD);
+    m_suffix_font = MakeFont(30, wxFONTWEIGHT_BOLD);
     m_smoothing = 0;
     m_old_value = std::numeric_limits<double>::min();
 
