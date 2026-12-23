@@ -33,7 +33,7 @@
 PLUGIN_BEGIN_NAMESPACE
 
 /// Describe the current configuration as a form for the touch friendly
-/// configuration page, see opencpn-libs/webconfig/README.md.
+/// configuration page, see opencpn-libs/webui/README.md.
 ///
 /// \param dsk Plugin logic to read the configuration from
 /// \param dashboard_idx Dashboard to open, -1 for none

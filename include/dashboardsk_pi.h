@@ -32,7 +32,7 @@
 #include "dskdc.h"
 #include "pi_common.h"
 #ifdef __ANDROID__
-#include "webconfig.h"
+#include "webui.h"
 #endif
 
 constexpr int MY_API_VERSION_MAJOR = 1;
@@ -67,7 +67,7 @@ private:
     wxString m_config_file;
 #ifdef __ANDROID__
     /// Touch friendly replacement of the preferences dialog
-    webconfig::WebConfig m_webconfig;
+    webui::Page m_webconfig;
 
     /// Show the touch friendly configuration page
     ///

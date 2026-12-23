@@ -39,7 +39,7 @@
 #include <wx/app.h>
 
 #include "dskwebconfig.h"
-#include "webconfig.h"
+#include "webui.h"
 
 using namespace DashboardSKPlugin;
 
@@ -209,7 +209,7 @@ TEST_CASE("Web config applies edited values", "[webconfig-form]")
 TEST_CASE("Web config server", "[webconfig-server]")
 {
     std::string saved;
-    webconfig::WebConfig server;
+    webui::Page server;
     const std::string url = server.Start("{\"form\":1}", "extra()",
         [&saved](const std::string& s) { saved = s; });
     REQUIRE_FALSE(url.empty());
@@ -276,7 +276,7 @@ TEST_CASE("Web config server", "[webconfig-server]")
     }
     SECTION("More instances work side by side")
     {
-        webconfig::WebConfig other;
+        webui::Page other;
         const std::string url2 = other.Start("{}", "", nullptr);
         CHECK(url2 != url);
         CHECK(Has(Get(url2, Path(url2)), " 200 "));
@@ -298,7 +298,7 @@ TEST_CASE("Serve web config", "[.][webconfig]")
     std::ifstream f(std::string(DSK_DATA_DIR) + "webconfig.js");
     std::stringstream js;
     js << f.rdbuf();
-    webconfig::WebConfig server;
+    webui::Page server;
     const std::string url = server.Start(
         BuildWebConfigForm(dsk), js.str(), [&dsk](const std::string& values) {
             wxString error;
