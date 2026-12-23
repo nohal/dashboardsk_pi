@@ -24,18 +24,22 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  ******************************************************************************/
 
+#include <catch2/catch_template_test_macros.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include "dashboard.h"
 #include "dashboardsk.h"
+#include "simplepositioninstrument.h"
 #include "simpletextinstrument.h"
 
 using namespace DashboardSKPlugin;
 
-TEST_CASE("Text instrument - value box spans the whole width")
+TEMPLATE_TEST_CASE("Text and position instrument - value box spans the whole "
+                   "width",
+    "", SimpleTextInstrument, SimplePositionInstrument)
 {
     DashboardSK dsk(DSK_DATA_DIR);
-    SimpleTextInstrument instrument(dsk.AddDashboard());
+    TestType instrument(dsk.AddDashboard());
     // The placeholder shown without data is much shorter
     instrument.SetSetting(
         wxString("title"), wxString("A title longer than the value"));
