@@ -413,6 +413,13 @@ protected:
     {
     }
 
+    /// Create a bitmap with an alpha channel to draw the instrument on
+    ///
+    /// \param width Width in pixels
+    /// \param height Height in pixels
+    /// \return The bitmap, clear it before drawing
+    static wxBitmap CreateBitmap(int width, int height);
+
     /// Scale a bitmap
     ///
     /// \param bmpIn Bitmap to be scaled

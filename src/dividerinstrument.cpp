@@ -145,12 +145,7 @@ wxBitmap DividerInstrument::Render(double scale)
     wxCoord thickness = wxMax(1, m_line_width * scale);
     wxCoord size_x = vertical ? thickness : length;
     wxCoord size_y = vertical ? length : thickness;
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     wxMemoryDC mdc;
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT

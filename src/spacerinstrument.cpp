@@ -89,12 +89,7 @@ wxBitmap SpacerInstrument::Render(double scale)
 
     wxCoord size_x = wxMax(1, m_instrument_width * scale);
     wxCoord size_y = wxMax(1, m_instrument_height * scale);
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     wxMemoryDC mdc;
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT

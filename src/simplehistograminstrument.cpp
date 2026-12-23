@@ -219,12 +219,7 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
     wxCoord width = m_instrument_width * scale;
     wxCoord height = m_instrument_height * scale;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(width, height, 32);
-#else
-    m_bmp = wxBitmap(width, height);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(width, height);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);

@@ -264,12 +264,7 @@ wxBitmap CompositeWindInstrument::Render(double scale)
         : 0.0;
     const bool has_heading = Current(input::heading).has_value();
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(canvas, canvas, 32);
-#else
-    m_bmp = wxBitmap(canvas, canvas);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(canvas, canvas);
     wxMemoryDC memory(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(memory);

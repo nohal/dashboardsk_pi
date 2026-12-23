@@ -168,12 +168,7 @@ wxBitmap SimpleTextInstrument::Render(double scale)
     mdc.GetTextExtent(value, &body_x, &body_y);
     size_x = (wxMax(title_x + 3 * BORDER_SIZE, body_x) + 4 * BORDER_SIZE);
     size_y = (title_y + body_y + 3 * BORDER_SIZE);
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);

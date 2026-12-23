@@ -30,6 +30,8 @@
 #include "dashboard.h"
 #include "instrument.h"
 
+#include <algorithm>
+
 PLUGIN_BEGIN_NAMESPACE
 
 Instrument::~Instrument()
@@ -164,6 +166,25 @@ void Instrument::SetColorScheme(int scheme)
 {
     m_color_scheme = scheme;
     m_needs_redraw = true;
+}
+
+wxBitmap Instrument::CreateBitmap(int width, int height)
+{
+#if defined(__WXQT__)
+    // wxDC::Clear() with a transparent brush does nothing in wxQt and the
+    // bitmap would show random content of the memory
+    wxImage image(width, height);
+    image.InitAlpha();
+    std::fill_n(image.GetAlpha(), static_cast<size_t>(width) * height,
+        wxALPHA_TRANSPARENT);
+    return wxBitmap(image, 32);
+#elif defined(__WXGTK__)
+    return wxBitmap(width, height, 32);
+#else
+    wxBitmap bmp(width, height);
+    bmp.UseAlpha();
+    return bmp;
+#endif
 }
 
 wxBitmap Instrument::ScaleBitmap(

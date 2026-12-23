@@ -225,12 +225,7 @@ wxBitmap SimpleGaugeInstrument::RenderAngle(double scale, bool relative)
     wxCoord yc = size_y / 2;
     wxCoord r = size_y / 2 - size_x / 200 - 1;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);
@@ -328,12 +323,7 @@ wxBitmap SimpleGaugeInstrument::RenderAdaptive(double scale)
     wxCoord yc = m_instrument_size * scale / 2;
     wxCoord r = size_x / 2 - size_x / 200 - 1;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     wxMemoryDC mdc;
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
@@ -503,12 +493,7 @@ wxBitmap SimpleGaugeInstrument::RenderFixed(double scale)
     wxCoord yc = m_instrument_size * scale / 2;
     wxCoord r = size_x / 2 - size_x / 200 - 1;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     wxMemoryDC mdc;
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
@@ -678,12 +663,7 @@ wxBitmap SimpleGaugeInstrument::RenderPercent(double scale)
     wxCoord yc = m_instrument_size * scale / 2;
     wxCoord r = size_x / 2 - size_x / 200 - 1;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);
