@@ -113,6 +113,8 @@ private:
     std::set<int> m_pages;
     wxCoord m_x_pos;
     wxCoord m_y_pos;
+    /// The left button was pressed on the pager and not released yet
+    bool m_pressed;
 };
 
 PLUGIN_END_NAMESPACE
