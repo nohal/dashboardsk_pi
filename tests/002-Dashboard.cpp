@@ -31,6 +31,7 @@
 #include "dashboard.h"
 #include "dashboardsk.h"
 #include "instrument.h"
+#include "pager.h"
 #include "simplenumberinstrument.h"
 
 using namespace DashboardSKPlugin;
@@ -82,4 +83,49 @@ TEST_CASE("Dashboard own-ship anchor survives configuration round trip")
 
     REQUIRE(d.GetAnchorEdge() == Dashboard::anchor_edge::own_ship);
     REQUIRE(d.GenerateJSONConfig()["anchor"].asInt() == 4);
+}
+
+TEST_CASE("Pager - page changes when the button is released")
+{
+    DashboardSK dsk(DSK_DATA_DIR);
+    Pager pager(&dsk);
+    pager.AddPage(1);
+    pager.AddPage(2);
+    // Not drawn yet, so the pager is in the top left corner
+    const auto send = [&pager](wxEventType type, int pos, bool left_down) {
+        wxMouseEvent event(type);
+        event.SetX(pos);
+        event.SetY(pos);
+        event.SetLeftDown(left_down);
+        return pager.ProcessMouseEvent(event);
+    };
+
+    SECTION("Click")
+    {
+        CHECK(send(wxEVT_LEFT_DOWN, 1, true));
+        CHECK(send(wxEVT_MOTION, 2, true));
+        CHECK(pager.GetCurrentPage() == 1);
+        CHECK(send(wxEVT_LEFT_UP, 2, false));
+        CHECK(pager.GetCurrentPage() == 2);
+        // Second one of two quick clicks
+        CHECK(send(wxEVT_LEFT_DCLICK, 1, true));
+        CHECK(send(wxEVT_LEFT_UP, 1, false));
+        CHECK(pager.GetCurrentPage() == 1);
+    }
+    SECTION("Released or pressed elsewhere")
+    {
+        CHECK(send(wxEVT_LEFT_DOWN, 1, true));
+        send(wxEVT_LEFT_UP, 5000, false);
+        CHECK_FALSE(send(wxEVT_LEFT_DOWN, 5000, true));
+        CHECK_FALSE(send(wxEVT_MOTION, 1, true));
+        CHECK_FALSE(send(wxEVT_LEFT_UP, 1, false));
+        CHECK(pager.GetCurrentPage() == 1);
+    }
+    SECTION("Long press")
+    {
+        CHECK(send(wxEVT_LEFT_DOWN, 1, true));
+        send(wxEVT_RIGHT_DOWN, 5000, false);
+        send(wxEVT_LEFT_UP, 1, false);
+        CHECK(pager.GetCurrentPage() == 1);
+    }
 }

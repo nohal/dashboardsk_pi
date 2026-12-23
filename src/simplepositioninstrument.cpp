@@ -229,13 +229,14 @@ wxBitmap SimplePositionInstrument::Render(double scale)
 
     wxFont tf = m_title_font;
     tf.SetPointSize(m_title_font.GetPointSize() * scale);
-    mdc.SetFont(tf);
-    mdc.GetTextExtent(m_title, &title_x, &title_y);
+    // Pass the fonts, wxQt ignores SetFont() before a bitmap is selected
+    mdc.GetTextExtent(m_title, &title_x, &title_y, NULL, NULL, &tf);
     wxFont bf = m_body_font;
     bf.SetPointSize(m_body_font.GetPointSize() * scale);
-    mdc.SetFont(bf);
-    mdc.GetTextExtent(value, &body_x, &body_y);
-    size_x = (wxMax(title_x + 3 * BORDER_SIZE, body_x) + 4 * BORDER_SIZE);
+    mdc.GetTextExtent(value, &body_x, &body_y, NULL, NULL, &bf);
+    // The title is a tab indented by its height above the box with the value
+    size_x = wxMax(
+        title_x + 2 * BORDER_SIZE + 2 * title_y, body_x + 4 * BORDER_SIZE);
     size_y = (title_y + body_y + 3 * BORDER_SIZE);
     m_bmp = CreateBitmap(size_x, size_y);
     mdc.SelectObject(m_bmp);
@@ -254,7 +255,7 @@ wxBitmap SimplePositionInstrument::Render(double scale)
     dc.SetBrush(wxBrush(cbb));
     dc.DrawRoundedRectangle(BORDER_LINE_WIDTH / 2,
         title_y + BORDER_SIZE + BORDER_LINE_WIDTH / 2,
-        body_x + 4 * BORDER_SIZE - BORDER_LINE_WIDTH,
+        size_x - BORDER_LINE_WIDTH,
         body_y + 2 * BORDER_SIZE - BORDER_LINE_WIDTH, -0.5);
     dc.SetFont(tf);
     dc.SetTextForeground(ctf);

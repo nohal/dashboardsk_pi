@@ -484,6 +484,13 @@ public:
     /// @return Parent window pointer
     wxWindow* GetParentWindow() { return m_parent_window; }
 
+    /// Get the position to show a context menu at. wxQt does not show menus
+    /// without an explicit position at the mouse pointer.
+    ///
+    /// \param event Mouse event received from a canvas
+    /// \return Position of the event relative to the parent window
+    wxPoint GetMenuPosition(const wxMouseEvent& event) const;
+
     /// Set pointer to the plugin instance
     ///
     /// @param parent Pointer to the plugin instance

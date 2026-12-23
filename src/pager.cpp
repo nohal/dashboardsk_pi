@@ -36,6 +36,7 @@ Pager::Pager(DashboardSK* parent)
     , m_current_page(1)
     , m_x_pos(0)
     , m_y_pos(0)
+    , m_pressed(false)
 {
 }
 
@@ -96,27 +97,32 @@ bool Pager::ProcessMouseEvent(wxMouseEvent& event)
     if (!m_parent->IsVisible()) {
         return false;
     }
-    if (event.LeftIsDown()) {
-        int x = m_parent->ToPhys(
-            event.GetX()); // Convert to per-canvas coordinates
-        int y = m_parent->ToPhys(
-            event.GetY()); // Convert to per-canvas coordinates
-        if (IsClicked(x, y)) {
+    int x = m_parent->ToPhys(event.GetX()); // Convert to per-canvas coordinates
+    int y = m_parent->ToPhys(event.GetY()); // Convert to per-canvas coordinates
+    if (event.LeftDown() || event.LeftDClick()) {
+        m_pressed = IsClicked(x, y);
+        return m_pressed;
+    } else if (event.LeftUp()) {
+        // Change the page only now, a long press on a touch screen starts with
+        // the left button too
+        if (m_pressed && IsClicked(x, y)) {
+            m_pressed = false;
             SetCurrentPage(GetNextPage());
             return true;
         }
+        m_pressed = false;
+    } else if (event.LeftIsDown()) {
+        return m_pressed; // Do not drag the chart
     } else if (event.RightDown()) {
-        int x = m_parent->ToPhys(
-            event.GetX()); // Convert to per-canvas coordinates
-        int y = m_parent->ToPhys(
-            event.GetY()); // Convert to per-canvas coordinates
+        m_pressed = false;
         if (!IsClicked(x, y)) {
             return false;
         }
+        const wxPoint pos = m_parent->GetMenuPosition(event);
         // Show the menu only after the canvas mouse handler returned, running
         // the popup menu and modal dialog nested inside it breaks the canvas
         // mouse state on MSW
-        m_parent->GetParentWindow()->CallAfter([this]() {
+        m_parent->GetParentWindow()->CallAfter([this, pos]() {
             wxMenu mnu;
             mnu.Append(ID_PREFERENCES, _("Preferences..."));
             mnu.Append(ID_VISIBILITY, _("Toggle visibility"));
@@ -126,7 +132,7 @@ bool Pager::ProcessMouseEvent(wxMouseEvent& event)
             }
             int sel
                 = m_parent->GetParentWindow()->GetPopupMenuSelectionFromUser(
-                    mnu);
+                    mnu, pos);
             if (sel == ID_PREFERENCES) {
                 m_parent->ShowPreferencesDialog();
             } else if (sel == ID_VISIBILITY) {

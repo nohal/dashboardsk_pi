@@ -239,10 +239,11 @@ bool Dashboard::ProcessMouseEvent(wxMouseEvent& event, int dashboard_idx)
         if (!m_instruments[i]->IsClicked(x, y)) {
             continue;
         }
+        const wxPoint pos = m_parent->GetMenuPosition(event);
         // Show the menu only after the canvas mouse handler returned, running
         // the popup menu and modal dialog nested inside it breaks the canvas
         // mouse state on MSW
-        m_parent->GetParentWindow()->CallAfter([this, i, dashboard_idx]() {
+        m_parent->GetParentWindow()->CallAfter([this, i, dashboard_idx, pos]() {
             if (i >= m_instruments.size()) {
                 return;
             }
@@ -257,7 +258,7 @@ bool Dashboard::ProcessMouseEvent(wxMouseEvent& event, int dashboard_idx)
             }
             int sel
                 = m_parent->GetParentWindow()->GetPopupMenuSelectionFromUser(
-                    mnu);
+                    mnu, pos);
             if (sel == ID_INSTR_CONFIG) {
                 m_parent->ShowPreferencesDialog(
                     dashboard_idx, static_cast<int>(i));

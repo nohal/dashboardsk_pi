@@ -239,12 +239,11 @@ wxBitmap SimpleNumberInstrument::Render(double scale)
     wxFont bf = m_body_font;
     tf.SetPointSize(m_title_font.GetPointSize() * scale);
     sf.SetPointSize(m_suffix_font.GetPointSize() * scale);
-    mdc.SetFont(tf);
-    mdc.GetTextExtent(m_title, &title_x, &title_y);
+    // Pass the fonts, wxQt ignores SetFont() before a bitmap is selected
+    mdc.GetTextExtent(m_title, &title_x, &title_y, NULL, NULL, &tf);
     bf.SetPointSize(m_body_font.GetPointSize() * scale);
-    mdc.SetFont(bf);
-    mdc.GetTextExtent(dummy_str, &dummy_x, &dummy_y);
-    mdc.GetTextExtent(value, &body_x, &body_y, &body_d);
+    mdc.GetTextExtent(dummy_str, &dummy_x, &dummy_y, NULL, NULL, &bf);
+    mdc.GetTextExtent(value, &body_x, &body_y, &body_d, NULL, &bf);
     mdc.GetTextExtent(
         m_value_suffix, &suffix_x, &suffix_y, &suffix_d, NULL, &sf);
     size_x
