@@ -39,6 +39,8 @@ To build an android armhf tarball
     $ cmake -DCMAKE_TOOLCHAIN_FILE=cmake/android-armhf-toolchain.cmake ..
     $ make
 
+See [ANDROID.md](ANDROID.md) for how to run and debug the plugin in the emulator.
+
 ## Building on windows (MSVC)
 
 On Windows, build is performed in the _build_ directory using a CMD shell:

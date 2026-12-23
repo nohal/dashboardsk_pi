@@ -110,6 +110,10 @@ It is not a completely bad idea to cover your code with tests where feasible (It
 Building the tests is enabled by default and may be disabled by running cmake `cmake` with `-DWITH_TESTS=OFF` parameter.
 To execute the tests, simply run `ctest` in the build directory.
 
+### Debugging on Android
+
+See [ANDROID.md](ANDROID.md) for how to run OpenCPN in the Android emulator and install a local build of the plugin into it.
+
 ### Sanitizers support
 
 To configure the build to enable sanitizer support, run cmake with `-DSANITIZE=<comma separated list of sanitizers>`, eg. `cmake -DSANITIZE=address ..` to enable the address sanitizer reporting memory leaks.
