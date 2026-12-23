@@ -791,12 +791,7 @@ wxBitmap SvgInstrument::Render(double scale)
     m_error = _("SVG rendering is not supported on this platform");
 #endif
     // Placeholder telling the user what's wrong instead of drawing nothing
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(w, w / 2, 32);
-#else
-    m_bmp = wxBitmap(w, w / 2);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(w, w / 2);
     wxMemoryDC dc(m_bmp);
     dc.SetBackground(wxBrush(GetDimedColor(*wxWHITE)));
     dc.Clear();

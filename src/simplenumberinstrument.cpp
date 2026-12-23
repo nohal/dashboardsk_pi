@@ -52,12 +52,9 @@ void SimpleNumberInstrument::Init()
     // SimpleNumberInstrument's own settings
     m_timed_out = false;
     m_needs_redraw = true;
-    m_title_font = wxFont(
-        15, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
-    m_body_font
-        = wxFont(30, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
-    m_suffix_font
-        = wxFont(30, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
+    m_title_font = MakeFont(15, wxFONTWEIGHT_NORMAL);
+    m_body_font = MakeFont(30, wxFONTWEIGHT_BOLD);
+    m_suffix_font = MakeFont(30, wxFONTWEIGHT_BOLD);
     m_smoothing = 0;
     m_old_value = std::numeric_limits<double>::min();
 
@@ -253,12 +250,7 @@ wxBitmap SimpleNumberInstrument::Render(double scale)
     size_x
         = wxMax(title_x, wxMax(body_x + suffix_x, dummy_x)) + 2 * BORDER_SIZE;
     size_y = title_y + wxMax(body_y, suffix_y) + 4 * BORDER_SIZE;
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(size_x, size_y, 32);
-#else
-    m_bmp = wxBitmap(size_x, size_y);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(size_x, size_y);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);

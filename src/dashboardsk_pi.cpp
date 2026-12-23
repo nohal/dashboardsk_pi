@@ -328,8 +328,9 @@ bool dashboardsk_pi::RenderGLOverlayMultiCanvas(
         // m_oDC->SetContentScaleFactor((double)fbWidth / vp->pix_width);
         m_oDC->SetContentScaleFactor(
             GetOCPNCanvasWindow()->GetContentScaleFactor());
-        m_oDC->SetVP(vp);
     }
+    // The size of the canvas changes, for example when a tablet is rotated
+    m_oDC->SetVP(vp);
     glEnable(GL_BLEND);
 
     if (m_dsk) {

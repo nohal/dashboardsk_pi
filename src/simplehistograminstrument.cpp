@@ -94,10 +94,8 @@ void SimpleHistogramInstrument::Init()
     // SimpleHistogramInstrument's own settings
     m_timed_out = false;
     m_needs_redraw = true;
-    m_title_font = wxFont(
-        15, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL);
-    m_body_font
-        = wxFont(30, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
+    m_title_font = MakeFont(15, wxFONTWEIGHT_NORMAL);
+    m_body_font = MakeFont(30, wxFONTWEIGHT_BOLD);
     m_old_value = std::numeric_limits<double>::min();
     m_instrument_width = 200;
     m_instrument_height = 100;
@@ -219,12 +217,7 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
     wxCoord width = m_instrument_width * scale;
     wxCoord height = m_instrument_height * scale;
 
-#if defined(__WXGTK__) || defined(__WXQT__)
-    m_bmp = wxBitmap(width, height, 32);
-#else
-    m_bmp = wxBitmap(width, height);
-    m_bmp.UseAlpha();
-#endif
+    m_bmp = CreateBitmap(width, height);
     mdc.SelectObject(m_bmp);
 #if wxUSE_GRAPHICS_CONTEXT
     wxGCDC dc(mdc);
@@ -335,8 +328,7 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
     dc.SetPen(wxPen(GetDimedColor(GetColor(color_item::body_fg)),
         BORDER_LINE_WIDTH * 2, wxPENSTYLE_SOLID));
     dc.SetTextForeground(GetDimedColor(GetColor(color_item::time_fg)));
-    dc.SetFont(wxFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     int max_labels = width / (dc.GetTextExtent("100s").GetWidth() * 1.5);
     // Positions are computed with the newest value at the left edge
     auto side_x = [&](wxCoord x) {
@@ -394,8 +386,8 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
     }
     if (m_timed_out) {
         dc.SetTextForeground(GetDimedColor(GetColor(color_item::mean_fg)));
-        dc.SetFont(wxFont(height / 4 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-            wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+        dc.SetFont(
+            MakeFont(height / 4 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_BOLD));
         wxString s = _("NO DATA");
         dc.DrawText(s, (width - dc.GetTextExtent(s).GetWidth()) / 2,
             (height - dc.GetTextExtent(s).GetHeight()) / 2);
@@ -414,8 +406,8 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
                 height - (vertical_shift + (sum / cnt - min) * height_coef));
         }
         dc.SetTextForeground(GetDimedColor(GetColor(color_item::mean_fg)));
-        dc.SetFont(wxFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-            wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+        dc.SetFont(
+            MakeFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
         if (m_value_order == value_order::lowest_highest) {
             dc.DrawText(FormatValue(sum / cnt), BORDER_LINE_WIDTH,
                 (sum / cnt - min) * height_coef);
@@ -427,8 +419,7 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
 
     // Labels for Y-axis
     dc.SetTextForeground(GetDimedColor(GetColor(color_item::body_fg)));
-    dc.SetFont(wxFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(height / 8 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     wxString lbl_btm;
     wxString lbl_top;
     if (m_value_order == value_order::lowest_highest) {
@@ -444,8 +435,7 @@ wxBitmap SimpleHistogramInstrument::Render(double scale)
 
     // Title
     dc.SetTextForeground(GetDimedColor(GetColor(color_item::title_fg)));
-    dc.SetFont(wxFont(height / 6 / AUTO_TEXT_SIZE_COEF, wxFONTFAMILY_SWISS,
-        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL));
+    dc.SetFont(MakeFont(height / 6 / AUTO_TEXT_SIZE_COEF, wxFONTWEIGHT_NORMAL));
     dc.DrawText(m_title,
         width - dc.GetTextExtent(m_title).GetWidth() - BORDER_LINE_WIDTH,
         BORDER_LINE_WIDTH);

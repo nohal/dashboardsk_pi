@@ -44,7 +44,7 @@ PLUGIN_BEGIN_NAMESPACE
 
 // The font sizing logic is inconsistent between platforms, define some magic
 // constants used to improve the look of the instruments
-#if defined(__WXGTK__)
+#if defined(__WXGTK__) || defined(__WXQT__)
 #define AUTO_TEXT_SIZE_COEF (1.5 * Instrument::GetSystemFontScalingFactor())
 #define AUTO_TEXT_SHIFT_COEF 1.2
 #elif defined(__WXMSW__)
@@ -412,6 +412,28 @@ protected:
         , m_locked_source_time(std::chrono::system_clock::now())
     {
     }
+
+    /// Create a bitmap with an alpha channel to draw the instrument on
+    ///
+    /// \param width Width in pixels
+    /// \param height Height in pixels
+    /// \return The bitmap, clear it before drawing
+    static wxBitmap CreateBitmap(int width, int height);
+
+    /// Create a sans serif font
+    ///
+    /// \param size Point size
+    /// \param weight Weight of the font
+    /// \return The font
+    static wxFont MakeFont(int size, wxFontWeight weight);
+
+    /// Draw a circle filled with the current brush
+    ///
+    /// \param dc Device context to draw on
+    /// \param x X coordinate of the center
+    /// \param y Y coordinate of the center
+    /// \param radius Radius of the circle
+    static void DrawCircle(wxDC& dc, wxCoord x, wxCoord y, wxCoord radius);
 
     /// Scale a bitmap
     ///
