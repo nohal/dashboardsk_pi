@@ -118,7 +118,7 @@ In case the *Cancel* button is pressed or the dialog is closed, the plugin remem
 [[android]]
 === Configuration on Android
 
-On Android the *Preferences* button opens a page designed for touch screens instead of the dialog described above. The same page opens from the context menu of an instrument.
+On Android the *Preferences* button opens a page designed for touch screens instead of the dialog described above. The same page opens from the context menu of an instrument. The page follows the day, dusk or night color scheme of OpenCPN.
 
 * Tap a dashboard to change its settings and see its instruments, tap an instrument to configure it. The arrow in the top left corner returns to the previous screen.
 * The arrows next to the instruments change their order.

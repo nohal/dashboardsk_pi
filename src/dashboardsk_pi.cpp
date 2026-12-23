@@ -220,6 +220,9 @@ void dashboardsk_pi::OnToolbarToolCallback(int id)
 void dashboardsk_pi::SetColorScheme(PI_ColorScheme cs)
 {
     m_color_scheme = cs;
+#ifdef __ANDROID__
+    m_webconfig.SetColorScheme(cs);
+#endif
     if (m_dsk) {
         m_dsk->SetColorScheme(cs);
     }

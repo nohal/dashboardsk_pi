@@ -39,7 +39,7 @@
 #include <wx/app.h>
 
 #include "dskwebconfig.h"
-#include "webconfig.h"
+#include "webui.h"
 
 using namespace DashboardSKPlugin;
 
@@ -209,7 +209,7 @@ TEST_CASE("Web config applies edited values", "[webconfig-form]")
 TEST_CASE("Web config server", "[webconfig-server]")
 {
     std::string saved;
-    webconfig::WebConfig server;
+    webui::Page server;
     const std::string url = server.Start("{\"form\":1}", "extra()",
         [&saved](const std::string& s) { saved = s; });
     REQUIRE_FALSE(url.empty());
@@ -224,6 +224,21 @@ TEST_CASE("Web config server", "[webconfig-server]")
         const std::string strings = Get(url, path + "strings.json");
         const Json::Value v = Parse(strings.substr(strings.find("\r\n\r\n")));
         CHECK(v["Save"].asString() == "Save");
+    }
+    SECTION("Follows the color scheme of OpenCPN")
+    {
+        const auto theme = [&server](PI_ColorScheme cs) {
+            server.SetColorScheme(cs);
+            const std::string u = server.Start("{}", "", {});
+            const std::string page = Get(u, Path(u));
+            const std::string key = "<html data-theme=\"";
+            const size_t p = page.find(key) + key.size();
+            return page.substr(p, page.find('"', p) - p);
+        };
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_RGB) == "light");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_DAY) == "light");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_DUSK) == "dusk");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_NIGHT) == "night");
     }
     SECTION("Needs the token")
     {
@@ -276,7 +291,7 @@ TEST_CASE("Web config server", "[webconfig-server]")
     }
     SECTION("More instances work side by side")
     {
-        webconfig::WebConfig other;
+        webui::Page other;
         const std::string url2 = other.Start("{}", "", nullptr);
         CHECK(url2 != url);
         CHECK(Has(Get(url2, Path(url2)), " 200 "));
@@ -298,7 +313,7 @@ TEST_CASE("Serve web config", "[.][webconfig]")
     std::ifstream f(std::string(DSK_DATA_DIR) + "webconfig.js");
     std::stringstream js;
     js << f.rdbuf();
-    webconfig::WebConfig server;
+    webui::Page server;
     const std::string url = server.Start(
         BuildWebConfigForm(dsk), js.str(), [&dsk](const std::string& values) {
             wxString error;

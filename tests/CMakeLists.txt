@@ -78,11 +78,11 @@ if(NOT TARGET ocpn::pugixml)
                    "${CMAKE_CURRENT_BINARY_DIR}/pugixml")
 endif()
 target_link_libraries(tests ocpn::pugixml)
-if(NOT TARGET ocpn::webconfig)
-  add_subdirectory("${CMAKE_SOURCE_DIR}/opencpn-libs/webconfig"
-                   "${CMAKE_CURRENT_BINARY_DIR}/webconfig")
+if(NOT TARGET ocpn::webui)
+  add_subdirectory("${CMAKE_SOURCE_DIR}/opencpn-libs/webui"
+                   "${CMAKE_CURRENT_BINARY_DIR}/webui")
 endif()
-target_link_libraries(tests ocpn::webconfig)
+target_link_libraries(tests ocpn::webui)
 target_compile_definitions(
   tests
   PRIVATE

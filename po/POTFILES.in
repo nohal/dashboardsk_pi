@@ -37,4 +37,4 @@ src/simplepositioninstrument.cpp
 src/simpletextinstrument.cpp
 src/spacerinstrument.cpp
 src/svginstrument.cpp
-opencpn-libs/webconfig/webconfig.cpp
+opencpn-libs/webui/webui.cpp

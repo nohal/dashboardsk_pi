@@ -1,8 +1,8 @@
 // Controls of the Android configuration page specific to DashboardSK, see
-// opencpn-libs/webconfig/README.md. The form comes from src/dskwebconfig.cpp.
+// opencpn-libs/webui/README.md. The form comes from src/dskwebconfig.cpp.
 'use strict';
 (() => {
-  const W = webconfig;
+  const W = webui;
   const t = (key) => W.data.strings[key];
   const SRC = 'SRC:';
   const MODES = ['any', 'lockfirst', 'lockpersist'];
