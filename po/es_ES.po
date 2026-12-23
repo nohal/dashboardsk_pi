@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: opencpn\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-18 12:00-0300\n"
-"PO-Revision-Date: 2026-10-18 19:23\n"
+"PO-Revision-Date: 2026-12-23 19:05\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -243,47 +243,47 @@ msgstr "Clave COG"
 
 #: include/compositewindinstrument.h:56
 msgid "Beat angle key"
-msgstr ""
+msgstr "Clave ángulo de batimiento"
 
 #: include/compositewindinstrument.h:58
 msgid "Gybe angle key"
-msgstr ""
+msgstr "Clave ángulo de trasluchada"
 
 #: include/compositewindinstrument.h:61
 msgid "Speed through water key"
-msgstr ""
+msgstr "Clave velocidad superficie"
 
 #: include/compositewindinstrument.h:64
 msgid "Current set key"
-msgstr ""
+msgstr "Clave direeción corriente"
 
 #: include/compositewindinstrument.h:67
 msgid "Current drift key"
-msgstr ""
+msgstr "Clave de deriva actual"
 
 #: include/compositewindinstrument.h:69
 msgid "Show laylines"
-msgstr ""
+msgstr "Mostrar Laylines"
 
 #: include/compositewindinstrument.h:69
 msgid "Off;On"
-msgstr ""
+msgstr "Off;On"
 
 #: include/compositewindinstrument.h:71
 msgid "Layline reference"
-msgstr ""
+msgstr "Referencia Layline"
 
 #: include/compositewindinstrument.h:72
 msgid "Through water (HDG/STW);Over ground (COG/SOG)"
-msgstr ""
+msgstr "Superficie (HDG/STW);Efectiva (COG/SOG)"
 
 #: include/compositewindinstrument.h:74
 msgid "Beat angle"
-msgstr ""
+msgstr "Ángulo de batimiento"
 
 #: include/compositewindinstrument.h:76
 msgid "Gybe angle"
-msgstr ""
+msgstr "Ángulo de trasluchada"
 
 #: include/compositewindinstrument.h:79
 msgid "North up;Heading up"
@@ -296,7 +296,7 @@ msgstr "Tamaño instrumento"
 
 #: include/compositewindinstrument.h:82
 msgid "Ring opacity"
-msgstr ""
+msgstr "Opacidad del anillo"
 
 #: include/compositewindinstrument.h:84
 msgid "Ring color"
@@ -574,99 +574,99 @@ msgstr "Espaciador"
 
 #: include/svginstrument.h:51
 msgid "Skin"
-msgstr ""
+msgstr "Máscara"
 
 #: include/svginstrument.h:53
 msgid "Value v0 key"
-msgstr ""
+msgstr "Clave valor v0"
 
 #: include/svginstrument.h:55
 msgid "Value v1 key"
-msgstr ""
+msgstr "Clave valor v1"
 
 #: include/svginstrument.h:57
 msgid "Value v2 key"
-msgstr ""
+msgstr "Clave valor v2"
 
 #: include/svginstrument.h:59
 msgid "Value v3 key"
-msgstr ""
+msgstr "Clave valor v3"
 
 #: include/svginstrument.h:61
 msgid "Scale minimum"
-msgstr ""
+msgstr "Mínimo escala"
 
 #: include/svginstrument.h:63
 msgid "Scale maximum"
-msgstr ""
+msgstr "Máximo escala"
 
 #: include/svginstrument.h:67
 msgid "Value v0 label"
-msgstr ""
+msgstr "Etiqueta valor v0 "
 
 #: include/svginstrument.h:69
 msgid "Value v1 label"
-msgstr ""
+msgstr "Etiqueta valor v1"
 
 #: include/svginstrument.h:71
 msgid "Value v2 label"
-msgstr ""
+msgstr "Etiqueta valor v2"
 
 #: include/svginstrument.h:73
 msgid "Value v3 label"
-msgstr ""
+msgstr "Etiqueta valor v3"
 
 #: include/svginstrument.h:75
 msgid "Value v0 unit"
-msgstr ""
+msgstr "Valor unidad v0"
 
 #: include/svginstrument.h:77
 msgid "Value v1 unit"
-msgstr ""
+msgstr "Valor unidad v1"
 
 #: include/svginstrument.h:79
 msgid "Value v2 unit"
-msgstr ""
+msgstr "Valor unidad v2"
 
 #: include/svginstrument.h:81
 msgid "Value v3 unit"
-msgstr ""
+msgstr "Valor unidad v3"
 
 #: include/svginstrument.h:83
 msgid "Value v0 transformation"
-msgstr ""
+msgstr "Transformación del valor v0"
 
 #: include/svginstrument.h:85
 msgid "Value v1 transformation"
-msgstr ""
+msgstr "Transformación del valor v1"
 
 #: include/svginstrument.h:87
 msgid "Value v2 transformation"
-msgstr ""
+msgstr "Transformación del valor v2"
 
 #: include/svginstrument.h:89
 msgid "Value v3 transformation"
-msgstr ""
+msgstr "Transformación del valor v3"
 
 #: include/svginstrument.h:91
 msgid "Value v0 format"
-msgstr ""
+msgstr "Formato valor v0"
 
 #: include/svginstrument.h:93
 msgid "Value v1 format"
-msgstr ""
+msgstr "Formato valor v1"
 
 #: include/svginstrument.h:95
 msgid "Value v2 format"
-msgstr ""
+msgstr "Formato valor v2"
 
 #: include/svginstrument.h:97
 msgid "Value v3 format"
-msgstr ""
+msgstr "Formato valor v3"
 
 #: include/svginstrument.h:124
 msgid "SVG skin"
-msgstr ""
+msgstr "Máscara SVG"
 
 #: include/zone.h:122
 #, c-format
@@ -999,32 +999,32 @@ msgstr "Ampliar"
 
 #: src/dashboardskguiimpl.cpp:1511
 msgid "Import..."
-msgstr ""
+msgstr "Importar..."
 
 #: src/dashboardskguiimpl.cpp:1533 src/dashboardskguiimpl.cpp:1542
 #: src/dashboardskguiimpl.cpp:1552 src/dashboardskguiimpl.cpp:1559
 #: src/dashboardskguiimpl.cpp:1564
 msgid "Import SVG skin"
-msgstr ""
+msgstr "Importar máscara SVG"
 
 #: src/dashboardskguiimpl.cpp:1534
 msgid "SVG files (*.svg)|*.svg"
-msgstr ""
+msgstr "Archivos SVG (*.svg)|*.svg"
 
 #: src/dashboardskguiimpl.cpp:1551
 #, c-format
 msgid "Skin %s already exists. Replace it?"
-msgstr ""
+msgstr "La máscara %s ya existe. ¿Reemplazarla?"
 
 #: src/dashboardskguiimpl.cpp:1558
 #, c-format
 msgid "Can't create %s"
-msgstr ""
+msgstr "No se puede crear %s"
 
 #: src/dashboardskguiimpl.cpp:1563
 #, c-format
 msgid "Can't copy %s to %s"
-msgstr ""
+msgstr "No se puede copiar %s a %s"
 
 #: src/dashboardsk_pi.cpp:102 src/dashboardsk_pi.cpp:107
 #: src/dashboardsk_pi.cpp:144
@@ -1094,51 +1094,51 @@ msgstr "Nuevo Espaciador"
 
 #: src/svginstrument.cpp:121
 msgid "Skin default"
-msgstr ""
+msgstr "Máscara por defecto"
 
 #: src/svginstrument.cpp:128
 msgid "New SVG skin"
-msgstr ""
+msgstr "Nueva máscara SVG"
 
 #: src/svginstrument.cpp:187
 #, c-format
 msgid "%s label"
-msgstr ""
+msgstr "Etiqueta %s"
 
 #: src/svginstrument.cpp:192
 #, c-format
 msgid "%s unit"
-msgstr ""
+msgstr "Unidad %s"
 
 #: src/svginstrument.cpp:198
 #, c-format
 msgid "%s transformation"
-msgstr ""
+msgstr "Transformación %s"
 
 #: src/svginstrument.cpp:203
 #, c-format
 msgid "%s format"
-msgstr ""
+msgstr "Formato %s"
 
 #: src/svginstrument.cpp:419
 #, c-format
 msgid "Can't load %s: %s"
-msgstr ""
+msgstr "No se puede cargar %s: %s"
 
 #: src/svginstrument.cpp:424
 #, c-format
 msgid "%s is not an SVG image"
-msgstr ""
+msgstr "%s no es una imagen SVG"
 
 #: src/svginstrument.cpp:429
 #, c-format
 msgid "%s has no valid viewBox"
-msgstr ""
+msgstr "%s no tiene una ventana válida"
 
 #: src/svginstrument.cpp:788
 msgid "The SVG can't be rendered"
-msgstr ""
+msgstr "El SVG no puede ser procesado"
 
 #: src/svginstrument.cpp:791
 msgid "SVG rendering is not supported on this platform"
-msgstr ""
+msgstr "El renderizado SVG no está soportado en esta plataforma"

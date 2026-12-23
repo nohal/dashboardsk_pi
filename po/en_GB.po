@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: opencpn\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-18 12:00-0300\n"
-"PO-Revision-Date: 2026-10-18 19:22\n"
+"PO-Revision-Date: 2026-12-23 19:05\n"
 "Last-Translator: \n"
 "Language-Team: English, United Kingdom\n"
 "Language: en_GB\n"
@@ -243,47 +243,47 @@ msgstr "COG key"
 
 #: include/compositewindinstrument.h:56
 msgid "Beat angle key"
-msgstr ""
+msgstr "Beat angle key"
 
 #: include/compositewindinstrument.h:58
 msgid "Gybe angle key"
-msgstr ""
+msgstr "Gybe angle key"
 
 #: include/compositewindinstrument.h:61
 msgid "Speed through water key"
-msgstr ""
+msgstr "Speed through water key"
 
 #: include/compositewindinstrument.h:64
 msgid "Current set key"
-msgstr ""
+msgstr "Current set key"
 
 #: include/compositewindinstrument.h:67
 msgid "Current drift key"
-msgstr ""
+msgstr "Current drift key"
 
 #: include/compositewindinstrument.h:69
 msgid "Show laylines"
-msgstr ""
+msgstr "Show laylines"
 
 #: include/compositewindinstrument.h:69
 msgid "Off;On"
-msgstr ""
+msgstr "Off;On"
 
 #: include/compositewindinstrument.h:71
 msgid "Layline reference"
-msgstr ""
+msgstr "Layline reference"
 
 #: include/compositewindinstrument.h:72
 msgid "Through water (HDG/STW);Over ground (COG/SOG)"
-msgstr ""
+msgstr "Through water (HDG/STW);Over ground (COG/SOG)"
 
 #: include/compositewindinstrument.h:74
 msgid "Beat angle"
-msgstr ""
+msgstr "Beat angle"
 
 #: include/compositewindinstrument.h:76
 msgid "Gybe angle"
-msgstr ""
+msgstr "Gybe angle"
 
 #: include/compositewindinstrument.h:79
 msgid "North up;Heading up"
@@ -296,7 +296,7 @@ msgstr "Instrument size"
 
 #: include/compositewindinstrument.h:82
 msgid "Ring opacity"
-msgstr ""
+msgstr "Ring opacity"
 
 #: include/compositewindinstrument.h:84
 msgid "Ring color"
@@ -574,99 +574,99 @@ msgstr "Spacer"
 
 #: include/svginstrument.h:51
 msgid "Skin"
-msgstr ""
+msgstr "Skin"
 
 #: include/svginstrument.h:53
 msgid "Value v0 key"
-msgstr ""
+msgstr "Value v0 key"
 
 #: include/svginstrument.h:55
 msgid "Value v1 key"
-msgstr ""
+msgstr "Value v1 key"
 
 #: include/svginstrument.h:57
 msgid "Value v2 key"
-msgstr ""
+msgstr "Value v2 key"
 
 #: include/svginstrument.h:59
 msgid "Value v3 key"
-msgstr ""
+msgstr "Value v3 key"
 
 #: include/svginstrument.h:61
 msgid "Scale minimum"
-msgstr ""
+msgstr "Scale minimum"
 
 #: include/svginstrument.h:63
 msgid "Scale maximum"
-msgstr ""
+msgstr "Scale maximum"
 
 #: include/svginstrument.h:67
 msgid "Value v0 label"
-msgstr ""
+msgstr "Value v0 label"
 
 #: include/svginstrument.h:69
 msgid "Value v1 label"
-msgstr ""
+msgstr "Value v1 label"
 
 #: include/svginstrument.h:71
 msgid "Value v2 label"
-msgstr ""
+msgstr "Value v2 label"
 
 #: include/svginstrument.h:73
 msgid "Value v3 label"
-msgstr ""
+msgstr "Value v3 label"
 
 #: include/svginstrument.h:75
 msgid "Value v0 unit"
-msgstr ""
+msgstr "Value v0 unit"
 
 #: include/svginstrument.h:77
 msgid "Value v1 unit"
-msgstr ""
+msgstr "Value v1 unit"
 
 #: include/svginstrument.h:79
 msgid "Value v2 unit"
-msgstr ""
+msgstr "Value v2 unit"
 
 #: include/svginstrument.h:81
 msgid "Value v3 unit"
-msgstr ""
+msgstr "Value v3 unit"
 
 #: include/svginstrument.h:83
 msgid "Value v0 transformation"
-msgstr ""
+msgstr "Value v0 transformation"
 
 #: include/svginstrument.h:85
 msgid "Value v1 transformation"
-msgstr ""
+msgstr "Value v1 transformation"
 
 #: include/svginstrument.h:87
 msgid "Value v2 transformation"
-msgstr ""
+msgstr "Value v2 transformation"
 
 #: include/svginstrument.h:89
 msgid "Value v3 transformation"
-msgstr ""
+msgstr "Value v3 transformation"
 
 #: include/svginstrument.h:91
 msgid "Value v0 format"
-msgstr ""
+msgstr "Value v0 format"
 
 #: include/svginstrument.h:93
 msgid "Value v1 format"
-msgstr ""
+msgstr "Value v1 format"
 
 #: include/svginstrument.h:95
 msgid "Value v2 format"
-msgstr ""
+msgstr "Value v2 format"
 
 #: include/svginstrument.h:97
 msgid "Value v3 format"
-msgstr ""
+msgstr "Value v3 format"
 
 #: include/svginstrument.h:124
 msgid "SVG skin"
-msgstr ""
+msgstr "SVG skin"
 
 #: include/zone.h:122
 #, c-format
@@ -999,32 +999,32 @@ msgstr "Expand"
 
 #: src/dashboardskguiimpl.cpp:1511
 msgid "Import..."
-msgstr ""
+msgstr "Import..."
 
 #: src/dashboardskguiimpl.cpp:1533 src/dashboardskguiimpl.cpp:1542
 #: src/dashboardskguiimpl.cpp:1552 src/dashboardskguiimpl.cpp:1559
 #: src/dashboardskguiimpl.cpp:1564
 msgid "Import SVG skin"
-msgstr ""
+msgstr "Import SVG skin"
 
 #: src/dashboardskguiimpl.cpp:1534
 msgid "SVG files (*.svg)|*.svg"
-msgstr ""
+msgstr "SVG files (*.svg)|*.svg"
 
 #: src/dashboardskguiimpl.cpp:1551
 #, c-format
 msgid "Skin %s already exists. Replace it?"
-msgstr ""
+msgstr "Skin %s already exists. Replace it?"
 
 #: src/dashboardskguiimpl.cpp:1558
 #, c-format
 msgid "Can't create %s"
-msgstr ""
+msgstr "Can't create %s"
 
 #: src/dashboardskguiimpl.cpp:1563
 #, c-format
 msgid "Can't copy %s to %s"
-msgstr ""
+msgstr "Can't copy %s to %s"
 
 #: src/dashboardsk_pi.cpp:102 src/dashboardsk_pi.cpp:107
 #: src/dashboardsk_pi.cpp:144
@@ -1094,51 +1094,51 @@ msgstr "New Spacer"
 
 #: src/svginstrument.cpp:121
 msgid "Skin default"
-msgstr ""
+msgstr "Skin default"
 
 #: src/svginstrument.cpp:128
 msgid "New SVG skin"
-msgstr ""
+msgstr "New SVG skin"
 
 #: src/svginstrument.cpp:187
 #, c-format
 msgid "%s label"
-msgstr ""
+msgstr "%s label"
 
 #: src/svginstrument.cpp:192
 #, c-format
 msgid "%s unit"
-msgstr ""
+msgstr "%s unit"
 
 #: src/svginstrument.cpp:198
 #, c-format
 msgid "%s transformation"
-msgstr ""
+msgstr "%s transformation"
 
 #: src/svginstrument.cpp:203
 #, c-format
 msgid "%s format"
-msgstr ""
+msgstr "%s format"
 
 #: src/svginstrument.cpp:419
 #, c-format
 msgid "Can't load %s: %s"
-msgstr ""
+msgstr "Can't load %s: %s"
 
 #: src/svginstrument.cpp:424
 #, c-format
 msgid "%s is not an SVG image"
-msgstr ""
+msgstr "%s is not an SVG image"
 
 #: src/svginstrument.cpp:429
 #, c-format
 msgid "%s has no valid viewBox"
-msgstr ""
+msgstr "%s has no valid viewBox"
 
 #: src/svginstrument.cpp:788
 msgid "The SVG can't be rendered"
-msgstr ""
+msgstr "The SVG can't be rendered"
 
 #: src/svginstrument.cpp:791
 msgid "SVG rendering is not supported on this platform"
-msgstr ""
+msgstr "SVG rendering is not supported on this platform"
