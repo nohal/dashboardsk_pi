@@ -225,6 +225,21 @@ TEST_CASE("Web config server", "[webconfig-server]")
         const Json::Value v = Parse(strings.substr(strings.find("\r\n\r\n")));
         CHECK(v["Save"].asString() == "Save");
     }
+    SECTION("Follows the color scheme of OpenCPN")
+    {
+        const auto theme = [&server](PI_ColorScheme cs) {
+            server.SetColorScheme(cs);
+            const std::string u = server.Start("{}", "", {});
+            const std::string page = Get(u, Path(u));
+            const std::string key = "<html data-theme=\"";
+            const size_t p = page.find(key) + key.size();
+            return page.substr(p, page.find('"', p) - p);
+        };
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_RGB) == "light");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_DAY) == "light");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_DUSK) == "dusk");
+        CHECK(theme(PI_GLOBAL_COLOR_SCHEME_NIGHT) == "night");
+    }
     SECTION("Needs the token")
     {
         CHECK(Has(Get(url, "/"), " 404 "));
