@@ -229,12 +229,11 @@ wxBitmap SimplePositionInstrument::Render(double scale)
 
     wxFont tf = m_title_font;
     tf.SetPointSize(m_title_font.GetPointSize() * scale);
-    mdc.SetFont(tf);
-    mdc.GetTextExtent(m_title, &title_x, &title_y);
+    // Pass the fonts, wxQt ignores SetFont() before a bitmap is selected
+    mdc.GetTextExtent(m_title, &title_x, &title_y, NULL, NULL, &tf);
     wxFont bf = m_body_font;
     bf.SetPointSize(m_body_font.GetPointSize() * scale);
-    mdc.SetFont(bf);
-    mdc.GetTextExtent(value, &body_x, &body_y);
+    mdc.GetTextExtent(value, &body_x, &body_y, NULL, NULL, &bf);
     // The title is a tab indented by its height above the box with the value
     size_x = wxMax(
         title_x + 2 * BORDER_SIZE + 2 * title_y, body_x + 4 * BORDER_SIZE);
