@@ -235,6 +235,12 @@ TEST_CASE("Web config server", "[webconfig-server]")
         CHECK(Has(
             Request(url, "POST /save HTTP/1.1\r\nContent-Length: 2\r\n\r\n{}"),
             " 404 "));
+        CHECK(Has(Request(url, "POST /close HTTP/1.1\r\n\r\n"), " 404 "));
+    }
+    SECTION("Can't close the page outside of Android")
+    {
+        CHECK(Has(
+            Request(url, "POST " + path + "close HTTP/1.1\r\n\r\n"), " 501 "));
     }
     SECTION("Delivers saves as events")
     {

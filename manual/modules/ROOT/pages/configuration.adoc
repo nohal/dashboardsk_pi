@@ -124,6 +124,6 @@ On Android the *Preferences* button opens a page designed for touch screens inst
 * The arrows next to the instruments change their order.
 * Signal K keys can be typed or selected from the received data after tapping *Select...*. Type parts of the path to find it, then select the source.
 * *Save* applies the changes. *Discard* reverts everything changed since the last save.
-* The Back button of Android returns to OpenCPN from any screen. Unsaved changes are saved, use *Discard* first if you do not want them.
+* *Close* returns to OpenCPN. With unsaved changes it reads *Save and close*, use *Discard* first if you do not want them. The Back button of Android does the same from any screen.
 
 Import and export of files, including SVG skins, the configuration data editor and the Signal K data tree viewer are not available on the page.
