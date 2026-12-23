@@ -36,8 +36,10 @@ set(SOURCES_TESTS
     010-SvgInstrument.cpp
     011-ManualScreenshots.cpp
     012-SimpleHistogramInstrument.cpp
+    013-WebConfig.cpp
     014-SimpleTextInstrument.cpp
     opencpn_mock.cpp
+    ${CMAKE_SOURCE_DIR}/src/dskwebconfig.cpp
     ${SRC_DASHBOARD})
 
 include_directories("${CMAKE_SOURCE_DIR}/include")
@@ -76,6 +78,11 @@ if(NOT TARGET ocpn::pugixml)
                    "${CMAKE_CURRENT_BINARY_DIR}/pugixml")
 endif()
 target_link_libraries(tests ocpn::pugixml)
+if(NOT TARGET ocpn::webconfig)
+  add_subdirectory("${CMAKE_SOURCE_DIR}/opencpn-libs/webconfig"
+                   "${CMAKE_CURRENT_BINARY_DIR}/webconfig")
+endif()
+target_link_libraries(tests ocpn::webconfig)
 target_compile_definitions(
   tests
   PRIVATE

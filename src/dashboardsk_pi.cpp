@@ -27,6 +27,9 @@
 #include "dashboardsk_pi.h"
 #include "configvalidator.h"
 #include "dashboardskguiimpl.h"
+#ifdef __ANDROID__
+#include "dskwebconfig.h"
+#endif
 #include <wx/ffile.h>
 #include <wx/filename.h>
 #include <wx/wfstream.h>
@@ -116,6 +119,10 @@ int dashboardsk_pi::Init()
 
 bool dashboardsk_pi::DeInit()
 {
+#ifdef __ANDROID__
+    m_webconfig.Stop();
+    m_webconfig.DeletePendingEvents();
+#endif
     SaveConfig();
     delete m_oDC;
     m_oDC = nullptr;
@@ -158,6 +165,11 @@ int dashboardsk_pi::GetToolbarToolCount() { return 1; }
 
 void dashboardsk_pi::ShowPreferencesDialog(wxWindow* parent)
 {
+#ifdef __ANDROID__
+    if (ShowWebConfig(-1, -1)) {
+        return;
+    }
+#endif
     MainConfigFrameImpl mf(this, parent);
     mf.ShowModal();
 }
@@ -165,10 +177,38 @@ void dashboardsk_pi::ShowPreferencesDialog(wxWindow* parent)
 void dashboardsk_pi::ShowPreferencesDialog(
     wxWindow* parent, int dashboard_idx, int instrument_idx)
 {
+#ifdef __ANDROID__
+    if (ShowWebConfig(dashboard_idx, instrument_idx)) {
+        return;
+    }
+#endif
     MainConfigFrameImpl mf(this, parent);
     mf.SelectInstrument(dashboard_idx, instrument_idx);
     mf.ShowModal();
 }
+
+#ifdef __ANDROID__
+bool dashboardsk_pi::ShowWebConfig(int dashboard_idx, int instrument_idx)
+{
+    wxFFile f(GetDataDir() + "webconfig.js", "r");
+    wxString js;
+    if (!f.IsOpened() || !f.ReadAll(&js, wxConvUTF8)) {
+        return false;
+    }
+    return m_webconfig.Open(
+        BuildWebConfigForm(*m_dsk, dashboard_idx, instrument_idx),
+        DSK_TO_STDSTRING_UTF8(js), [this](const std::string& values) {
+            wxString error;
+            if (!ApplyWebConfig(*m_dsk, values,
+                    GetDataDir() + "dashboardsk.config.schema.json", error)) {
+                wxMessageBox(error, _("Invalid configuration"),
+                    wxOK | wxCENTRE | wxICON_ERROR);
+                return;
+            }
+            SaveConfig();
+        });
+}
+#endif
 
 void dashboardsk_pi::OnToolbarToolCallback(int id)
 {
