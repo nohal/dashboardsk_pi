@@ -64,7 +64,7 @@ cd $builddir
 last_ndk=$(ls -d /home/circleci/android-sdk/ndk/* | tail -1)
 test -d /opt/android || sudo mkdir -p /opt/android
 sudo ln -sf $last_ndk /opt/android/ndk
-cmake -DCMAKE_TOOLCHAIN_FILE=cmake/$OCPN_TARGET-toolchain.cmake ..
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=cmake/$OCPN_TARGET-toolchain.cmake ..
 make VERBOSE=1
 
 if [ -d /ci-source ]; then sudo chown --reference=/ci-source -R . ../cache; fi
